@@ -1,0 +1,7 @@
+{
+  "name": "Credit Health",
+  "description": "An intelligent credit health dashboard that provides AI-driven analysis and personalized plans to help users in India understand, manage, and improve their credit scores.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
