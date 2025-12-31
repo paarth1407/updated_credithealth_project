@@ -1,13 +1,13 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { CreditProfile, BusinessCreditProfile, ChatMessage, DashboardEnhancementsData } from "../types";
 
-const API_KEY = process.env.API_KEY;
+const API_KEY = process.env.GEMINI_API_KEY;
 
-if (!API_KEY) {
-  console.warn("Gemini API key not found in environment variables. API calls will fail.");
+if (!API_KEY || API_KEY === 'placeholder_key_replace_me') {
+  console.warn("Gemini API key not found or is placeholder. AI features will be disabled.");
 }
 
-const ai = new GoogleGenAI({ apiKey: API_KEY });
+const ai = new GoogleGenAI({ apiKey: API_KEY || 'dummy-key' });
 
 function formatProfileForPrompt(profile: CreditProfile): string {
     const totalCardLimit = profile.cards.reduce((sum, card) => sum + card.limit, 0);

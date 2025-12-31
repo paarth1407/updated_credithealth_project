@@ -36,31 +36,31 @@ export interface BusinessProfile {
 }
 
 export interface OverdraftAccount {
-    id: string;
-    bankName: string;
-    limit: number;
-    balance: number;
+  id: string;
+  bankName: string;
+  limit: number;
+  balance: number;
 }
 
 export interface TermLoan {
-    id:string;
-    bankName: string;
-    totalAmount: number;
-    outstandingBalance: number;
+  id: string;
+  bankName: string;
+  totalAmount: number;
+  outstandingBalance: number;
 }
 
 export interface BusinessCreditProfile {
-    businessId: string;
-    cibilRank: number; // 1-10 scale
-    cibilScore: number; // 300-900 commercial score
-    paymentHistory: {
-        onTimeTrades: number;
-        lateTrades: number;
-    };
-    companyAgeInYears: number;
-    recentInquiries: number;
-    overdraftAccounts: OverdraftAccount[];
-    termLoans: TermLoan[];
+  businessId: string;
+  cibilRank: number; // 1-10 scale
+  cibilScore: number; // 300-900 commercial score
+  paymentHistory: {
+    onTimeTrades: number;
+    lateTrades: number;
+  };
+  companyAgeInYears: number;
+  recentInquiries: number;
+  overdraftAccounts: OverdraftAccount[];
+  termLoans: TermLoan[];
 }
 
 // --- Loan Discovery ADDITIONS ---
@@ -68,14 +68,14 @@ export type LoanCategory = 'Personal' | 'WorkingCapital' | 'TermLoan' | 'GovtSch
 export type UserType = 'Individual' | 'MSME' | 'Any';
 
 export interface LenderInfo {
-    name: string;
-    logoUrl: string; // URL to a logo asset
-    loanCategory: LoanCategory;
-    eligibleUser: UserType;
-    description: string;
-    websiteUrl: string;
-    minScore?: number; // Optional filter criteria
-    minRank?: number; // Optional filter criteria for MSME
+  name: string;
+  logoUrl: string; // URL to a logo asset
+  loanCategory: LoanCategory;
+  eligibleUser: UserType;
+  description: string;
+  websiteUrl: string;
+  minScore?: number; // Optional filter criteria
+  minRank?: number; // Optional filter criteria for MSME
 }
 
 // --- Chatbot ADDITIONS ---
@@ -87,23 +87,39 @@ export interface ChatMessage {
 
 // --- Dashboard Enhancements ---
 export interface Alert {
-    severity: 'warning' | 'info' | 'success';
-    message: string;
+  severity: 'warning' | 'info' | 'success';
+  message: string;
 }
 
 export interface ActionPlanItem {
-    title: string;
-    description: string;
+  title: string;
+  description: string;
 }
 
 export interface EducationTopic {
-    title: string;
-    summary: string;
+  title: string;
+  summary: string;
 }
 
 export interface DashboardEnhancementsData {
-    alerts: Alert[];
-    actionPlan: ActionPlanItem[];
-    prediction: string;
-    educationTopics: EducationTopic[];
+  alerts: Alert[];
+  actionPlan: ActionPlanItem[];
+  prediction: string;
+  educationTopics: EducationTopic[];
+}
+
+// --- Goodscore Enhancements ---
+export interface ImprovementAction {
+  id: string;
+  title: string;
+  description: string;
+  impact: 'High' | 'Medium' | 'Low';
+  category: 'Payment History' | 'Utilization' | 'Credit Age' | 'Inquiries' | 'Credit Mix';
+}
+
+export interface SimulationScenario {
+  id: string;
+  name: string;
+  description: string;
+  impact: number; // Positive or negative score change
 }
